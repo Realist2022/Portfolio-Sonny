@@ -6,6 +6,7 @@ import projects from "../data/projects";
 import TechScrollBar from "./TechScrollBar";
 import ImageCarousel from "./ImageCarousel";
 import CvMatchModal from "./modals/CvMatchModal";
+import { useWarmWhenVisible } from "../hooks/useWarmWhenVisible";
 
 // Collect all unique tech tags across every project
 const allFilters = Array.from(
@@ -15,6 +16,7 @@ const allFilters = Array.from(
 export default function ProjectsSection() {
 	const [selectedFilter, setSelectedFilter] = useState<string>("");
 	const [isCvMatchOpen, setIsCvMatchOpen] = useState(false);
+	const tryLiveRef = useWarmWhenVisible<HTMLButtonElement>();
 
 	const filtered = useMemo(
 		() =>
@@ -93,6 +95,7 @@ export default function ProjectsSection() {
 								<div className="flex flex-wrap gap-2 pt-1">
 									{project.liveDemo === "cv-match" && (
 										<button
+											ref={tryLiveRef}
 											type="button"
 											onClick={() => setIsCvMatchOpen(true)}
 											className="inline-flex items-center rounded-full border border-[#ff4b1f] bg-[#ff4b1f] px-4 py-1.5 text-sm font-semibold text-white transition hover:bg-[#ff6a43]"
